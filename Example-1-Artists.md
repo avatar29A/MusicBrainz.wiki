@@ -10,7 +10,7 @@ public class Example1
     {
         try
         {
-            await Search(Quote("The Rolling Stones"));
+            await Search("The Rolling Stones");
         }
         catch (Exception e)
         {
@@ -21,14 +21,14 @@ public class Example1
     public static async Task Search(string name)
     {
         // Search for an artist by name (limit to 20 matches).
-        var artists = await Artist.SearchAsync(name, 20);
+        var artists = await Artist.SearchAsync(name.Quote(), 20);
 
-        Console.WriteLine("Total matches for {0}: {1}", name, artists.Count);
+        Console.WriteLine("Total matches for '{0}': {1}", name, artists.Count);
 
         // Count matches with score 100.
         int count = artists.Items.Count(a => a.Score == 100);
 
-        Console.WriteLine("Exact matches for {0}: {1}", name, count);
+        Console.WriteLine("Exact matches for '{0}': {1}", name, count);
 
         // By default, search results will be ordered by score, so to get the
         // best match you could do artists.Items.First(). Sometimes this method
@@ -43,7 +43,7 @@ public class Example1
         artist = await Artist.GetAsync(artist.Id, "artist-rels", "url-rels");
 
         Console.WriteLine();
-        Console.WriteLine("Current band members of '{0}':", artist.Name, name);
+        Console.WriteLine("Current band members of '{0}':", artist.Name);
         Console.WriteLine();
 
         // Band members are represented as artist-artist relationships. To filter relations,
@@ -55,7 +55,7 @@ public class Example1
             Console.WriteLine("     {0}", relation.Artist.Name);
         }
 
-        // Lyrics are represented as artist-url relationships.
+        // Lyric are represented as artist-url relationships.
         var lyrics = artist.Relations.Where(r => r.TargetType == "url" && r.Type == "lyrics");
 
         if (lyrics.Count() > 0)
@@ -69,11 +69,6 @@ public class Example1
                 Console.WriteLine("     {0}", relation.Url.Resource);
             }
         }
-    }
-
-    static string Quote(string name)
-    {
-        return "\"" + name + "\"";
     }
 }
 ```
