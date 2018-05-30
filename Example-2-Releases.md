@@ -11,7 +11,7 @@ public class Example2
     {
         try
         {
-            await Search(Quote("Massive Attack"), "Mezzanine");
+            await Search("Massive Attack", "Mezzanine");
         }
         catch (Exception e)
         {
@@ -22,18 +22,18 @@ public class Example2
     public static async Task Search(string band, string album)
     {
         // Search for an artist by name.
-        var artists = await Artist.SearchAsync(band);
+        var artists = await Artist.SearchAsync(band.Quote());
 
         var artist = artists.Items.First();
 
         // Build an advanced query to search for the release.
         var query = new QueryParameters<Release>()
-        {
-            { "arid", artist.Id },
-            { "release", album },
-            { "type", "album" },
-            { "status", "official" }
-        };
+    {
+        { "arid", artist.Id },
+        { "release", album },
+        { "type", "album" },
+        { "status", "official" }
+    };
 
         // Search for an release by title.
         var releases = await Release.SearchAsync(query);
@@ -43,8 +43,8 @@ public class Example2
         // Get the oldest release (remember to sort out items with no date set).
         var release = releases.Items.Where(r => r.Date != null).OrderBy(r => r.Date).First();
 
-        // Get detailed information of the release, including recordings.
-        release = await Release.GetAsync(release.Id, "recordings");
+        // Get detailed information of the release, including recordings and release-group.
+        release = await Release.GetAsync(release.Id, "recordings", "release-groups");
 
         Console.WriteLine();
         Console.WriteLine("Details for {0} - {1} ({2})", artist.Name, release.Title, release.Date.Substring(0, 4));
@@ -60,7 +60,7 @@ public class Example2
 
             Console.WriteLine("{0,3}  {1}  ({2:m\\:ss})", track.Number, track.Recording.Title, length);
         }
-            
+
         await GetLyrics(medium.Tracks.First());
     }
 
@@ -91,11 +91,6 @@ public class Example2
             Console.WriteLine("     {0}", lyrics.First().Url.Resource);
             Console.WriteLine();
         }
-    }
-
-    static string Quote(string name)
-    {
-        return "\"" + name + "\"";
     }
 }
 ```
