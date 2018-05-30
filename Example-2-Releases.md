@@ -43,8 +43,8 @@ public class Example2
         // Get the oldest release (remember to sort out items with no date set).
         var release = releases.Items.Where(r => r.Date != null).OrderBy(r => r.Date).First();
 
-        // Get detailed information of the release, including recordings and release-group.
-        release = await Release.GetAsync(release.Id, "recordings", "release-groups");
+        // Get detailed information of the release, including recordings.
+        release = await Release.GetAsync(release.Id, "recordings");
 
         Console.WriteLine();
         Console.WriteLine("Details for {0} - {1} ({2})", artist.Name, release.Title, release.Date.Substring(0, 4));
