@@ -28,12 +28,12 @@ public class Example2
 
         // Build an advanced query to search for the release.
         var query = new QueryParameters<Release>()
-    {
-        { "arid", artist.Id },
-        { "release", album },
-        { "type", "album" },
-        { "status", "official" }
-    };
+        {
+            { "arid", artist.Id },
+            { "release", album },
+            { "type", "album" },
+            { "status", "official" }
+        };
 
         // Search for an release by title.
         var releases = await Release.SearchAsync(query);
