@@ -11,7 +11,7 @@ public class Example1
     {
         try
         {
-            await Run(Quote("The Rolling Stones"));
+            await Search(Quote("The Rolling Stones"));
         }
         catch (Exception e)
         {
@@ -19,7 +19,7 @@ public class Example1
         }
     }
 
-    public static async Task Run(string name)
+    public static async Task Search(string name)
     {
         // Search for an artist by name (limit to 20 matches).
         var artists = await Artist.SearchAsync(name, 20);
