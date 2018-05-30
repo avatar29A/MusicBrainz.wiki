@@ -50,7 +50,7 @@ public class Example2
         Console.WriteLine("Details for {0} - {1} ({2})", artist.Name, release.Title, release.Date);
         Console.WriteLine();
 
-        // Get the oldest medium associated with the release.
+        // Get the medium associated with the release.
         var medium = release.Media.First();
 
         foreach (var track in medium.Tracks)
