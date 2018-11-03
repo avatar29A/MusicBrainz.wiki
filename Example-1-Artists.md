@@ -1,3 +1,5 @@
+Search for an artist using `Artist.SearchAsync` and lookup artist details like band-members and related urls using `Artist.GetAsync`:
+
 ```c#
 using Hqub.MusicBrainz.API.Entities;
 using System;
@@ -8,14 +10,7 @@ public class Example1
 {
     public static async Task Run()
     {
-        try
-        {
-            await Search("The Rolling Stones");
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e.Message);
-        }
+        await Search("The Rolling Stones");
     }
 
     public static async Task Search(string name)
