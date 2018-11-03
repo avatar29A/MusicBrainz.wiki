@@ -1,3 +1,5 @@
+Setup an advanced search query to find a release using `Release.SearchAsync` and get details including recordings using `Release.GetAsync`:
+
 ```c#
 using Hqub.MusicBrainz.API;
 using Hqub.MusicBrainz.API.Entities;
@@ -9,14 +11,7 @@ public class Example2
 {
     public static async Task Run()
     {
-        try
-        {
-            await Search("Massive Attack", "Mezzanine");
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e.Message);
-        }
+        await Search("Massive Attack", "Mezzanine");
     }
 
     public static async Task Search(string band, string album)
@@ -41,10 +36,10 @@ public class Example2
         Console.WriteLine("Total matches for '{0}': {1}", album, releases.Count);
 
         // Get the oldest release (remember to sort out items with no date set).
-        var release = releases.Items.Where(r => r.Date != null).OrderBy(r => r.Date).First();
+        var release = releases.Items.Where(r => r.Date != null && IsCompactDisc(r)).OrderBy(r => r.Date).First();
 
         // Get detailed information of the release, including recordings.
-        release = await Release.GetAsync(release.Id, "recordings");
+        release = await Release.GetAsync(release.Id, "recordings", "url-rels");
 
         Console.WriteLine();
         Console.WriteLine("Details for {0} - {1} ({2})", artist.Name, release.Title, release.Date);
@@ -60,37 +55,16 @@ public class Example2
 
             Console.WriteLine("{0,3}  {1}  ({2:m\\:ss})", track.Number, track.Recording.Title, length);
         }
-
-        await GetLyrics(medium.Tracks.First());
     }
 
-    static async Task GetLyrics(Track track)
+    private static bool IsCompactDisc(Release r)
     {
-        // Get detailed information of the recording, including related work.
-        var recording = await Recording.GetAsync(track.Recording.Id, "work-rels");
-
-        if (recording.Relations.Count == 0)
+        if (r.Media == null || r.Media.Count == 0)
         {
-            return;
+            return false;
         }
 
-        // Expect only a single work related to recording.
-        var work = recording.Relations.Single().Work;
-
-        // Get detailed information of the work, including related urls.
-        work = await Work.GetAsync(work.Id, "url-rels");
-
-        // Check if there are lyrcis available for the album.
-        var lyrics = work.Relations.Where(r => r.Type == "lyrics");
-
-        if (lyrics.Count() > 0)
-        {
-            Console.WriteLine();
-            Console.WriteLine("You can find lyrics for track #{0} '{1}' at", track.Position, recording.Title);
-            Console.WriteLine();
-            Console.WriteLine("     {0}", lyrics.First().Url.Resource);
-            Console.WriteLine();
-        }
+        return r.Media[0].Format == "CD";
     }
 }
 ```
