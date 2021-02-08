@@ -1,5 +1,3 @@
-# Example 6
-
 Example using the fluent API.
 
 ```c#
