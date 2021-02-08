@@ -1,4 +1,4 @@
-Search for an artist using `Artist.SearchAsync` and lookup artist details like band-members and related urls using `Artist.GetAsync`:
+Search for an artist using `Artists.SearchAsync` and lookup artist details like band-members and related urls using `Artists.GetAsync`:
 
 ```c#
 using Hqub.MusicBrainz.API;
