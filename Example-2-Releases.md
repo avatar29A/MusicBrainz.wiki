@@ -1,4 +1,4 @@
-Setup an advanced search query to find a release using `Release.SearchAsync` and get details including recordings using `Release.GetAsync`:
+Setup an advanced search query to find a release using `Releases.SearchAsync` and get details including recordings using `Releases.GetAsync`:
 
 ```c#
 using Hqub.MusicBrainz.API;
