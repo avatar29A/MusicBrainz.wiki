@@ -6,10 +6,6 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 
-/// <summary>
-/// Search for an artist using 'Artist.SearchAsync' and lookup artist details
-/// like band-members and related urls using 'Artist.GetAsync'.
-/// </summary>
 public class Example1
 {
     public static async Task Run(MusicBrainzClient client)
