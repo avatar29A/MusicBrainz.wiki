@@ -1,22 +1,26 @@
 Search for an artist using `Artist.SearchAsync` and lookup artist details like band-members and related urls using `Artist.GetAsync`:
 
 ```c#
-using Hqub.MusicBrainz.API.Entities;
+using Hqub.MusicBrainz.API;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
 
+/// <summary>
+/// Search for an artist using 'Artist.SearchAsync' and lookup artist details
+/// like band-members and related urls using 'Artist.GetAsync'.
+/// </summary>
 public class Example1
 {
-    public static async Task Run()
+    public static async Task Run(MusicBrainzClient client)
     {
-        await Search("The Rolling Stones");
+        await Search(client, "The Rolling Stones");
     }
 
-    public static async Task Search(string name)
+    public static async Task Search(MusicBrainzClient client, string name)
     {
         // Search for an artist by name (limit to 20 matches).
-        var artists = await Artist.SearchAsync(name.Quote(), 20);
+        var artists = await client.Artists.SearchAsync(name.Quote(), 20);
 
         Console.WriteLine("Total matches for '{0}': {1}", name, artists.Count);
 
@@ -35,7 +39,7 @@ public class Example1
         var artist = artists.Items.OrderByDescending(a => Levenshtein.Similarity(a.Name, name)).First();
 
         // Get detailed information of the artist, including band-members and related urls.
-        artist = await Artist.GetAsync(artist.Id, "artist-rels", "url-rels");
+        artist = await client.Artists.GetAsync(artist.Id, "artist-rels", "url-rels");
 
         Console.WriteLine();
         Console.WriteLine("Current band members of '{0}':", artist.Name);
