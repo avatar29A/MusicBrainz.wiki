@@ -7,10 +7,6 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 
-/// <summary>
-/// Setup an advanced search query to find a release using 'Release.SearchAsync'
-/// and get details including recordings using 'Release.GetAsync'.
-/// </summary>
 public class Example2
 {
     public static async Task Run(MusicBrainzClient client)
