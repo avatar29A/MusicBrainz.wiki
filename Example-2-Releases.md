@@ -1,8 +1,8 @@
-Setup an advanced search query to find a release using `Releases.SearchAsync` and get details including recordings using `Releases.GetAsync`:
+Setup an advanced search query to find a release using `client.Releases.SearchAsync` and get details including recordings using `client.Releases.GetAsync`:
 
 ```c#
-using Hqub.MusicBrainz.API;
-using Hqub.MusicBrainz.API.Entities;
+using Hqub.MusicBrainz;
+using Hqub.MusicBrainz.Entities;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -36,7 +36,7 @@ public class Example2
         Console.WriteLine("Total matches for '{0}': {1}", album, releases.Count);
 
         // Get the oldest release (remember to sort out items with no date set).
-        var release = releases.Items.Where(r => r.Date != null && IsCompactDisc(r)).OrderBy(r => r.Date).First();
+        var release = releases.Items.Where(r => !string.IsNullOrEmpty(r.Date) && IsCompactDisc(r)).OrderBy(r => r.Date).First();
 
         // Get detailed information of the release, including recordings.
         release = await client.Releases.GetAsync(release.Id, "recordings", "url-rels");
