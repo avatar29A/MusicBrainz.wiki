@@ -1,9 +1,9 @@
 Example using the fluent API.
 
 ```c#
-using Hqub.MusicBrainz.API;
-using Hqub.MusicBrainz.API.Entities;
-using Hqub.MusicBrainz.API.Entities.Collections;
+using Hqub.MusicBrainz;
+using Hqub.MusicBrainz.Entities;
+using Hqub.MusicBrainz.Entities.Collections;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -63,7 +63,7 @@ public class Example6
             DisplayReleases(groups, i + 1, pages);
 
             // Try to avoid rate limit ...
-            await Task.Delay(500);
+            await Task.Delay(1000);
         }
 
         if (i == MAX_PAGES)
