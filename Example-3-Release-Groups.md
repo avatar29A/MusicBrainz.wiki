@@ -1,8 +1,8 @@
-Setup an advanced search query to find a release using `ReleaseGroups.SearchAsync` and get details including artists, releases and related urls using `ReleaseGroups.GetAsync`:
+Setup an advanced search query to find a release using `client.ReleaseGroups.SearchAsync` and get details including artists, releases and related urls using `client.ReleaseGroups.GetAsync`:
 
 ```c#
-using Hqub.MusicBrainz.API;
-using Hqub.MusicBrainz.API.Entities;
+using Hqub.MusicBrainz;
+using Hqub.MusicBrainz.Entities;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -33,8 +33,8 @@ public class Example3
         // Get best match.
         var group = groups.Items.First();
 
-        // Get detailed information of the release-group, including artists, releases and related urls.
-        group = await client.ReleaseGroups.GetAsync(group.Id, "artists", "releases", "url-rels");
+        // Get detailed information of the release-group, including artists, releases, genres and related urls.
+        group = await client.ReleaseGroups.GetAsync(group.Id, "artists", "releases", "genres", "url-rels");
 
         var artist = group.Credits.First().Artist;
 
@@ -45,6 +45,15 @@ public class Example3
         foreach (var item in group.Releases.OrderBy(r => r.Date))
         {
             Console.WriteLine("     {0} - {1}  {2}", item.Date.ToShortDate(), item.Id, item.Country);
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("Top 3 (of {0}) genres for the release group:", group.Genres.Count);
+        Console.WriteLine();
+
+        foreach (var item in group.Genres.OrderByDescending(r => r.Count).Take(3))
+        {
+            Console.WriteLine("     {0} ({1})", item.Name, item.Count);
         }
 
         // Check if there are lyrcis available for the album.
