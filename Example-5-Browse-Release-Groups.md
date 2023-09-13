@@ -1,8 +1,8 @@
-Browse release-groups of a given artist using `ReleaseGroups.BrowseAsync`:
+Browse release-groups of a given artist using `client.ReleaseGroups.BrowseAsync`:
 
 ```c#
-using Hqub.MusicBrainz.API;
-using Hqub.MusicBrainz.API.Entities;
+using Hqub.MusicBrainz;
+using Hqub.MusicBrainz.Entities;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
