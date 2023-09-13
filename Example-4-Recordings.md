@@ -1,8 +1,8 @@
-Setup an advanced search query to find a recording using `Recordings.SearchAsync` and get details including related work using `Recordings.GetAsync`. Then get info for the related work (like lyrics) using `Work.GetAsync`.
+Setup an advanced search query to find a recording using `client.Recordings.SearchAsync` and get details including related work using `client.Recordings.GetAsync`. Then get info for the related work (like lyrics) using `client.Work.GetAsync`.
 
 ```c#
-using Hqub.MusicBrainz.API;
-using Hqub.MusicBrainz.API.Entities;
+using Hqub.MusicBrainz;
+using Hqub.MusicBrainz.Entities;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -44,7 +44,7 @@ class Example4
         if (recording.Relations.Count == 0)
         {
             Console.WriteLine();
-            Console.WriteLine("No lyrics available :-(");
+            Console.WriteLine("No related work available for the selected recording.");
             Console.WriteLine();
 
             return;
@@ -66,6 +66,14 @@ class Example4
             Console.WriteLine();
             Console.WriteLine("     {0}", lyrics.First().Url.Resource);
             Console.WriteLine();
+        }
+        else
+        {
+            Console.WriteLine();
+            Console.WriteLine("No lyrics available :-(");
+            Console.WriteLine();
+
+            return;
         }
     }
 
